@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRJ Analysis</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1120">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#141a2a;--mut:#6b7488;--line:#e4e8f1;--acc:#5b5bf0;--acc2:#12b5a6;--up:#0f9d58;--dn:#d93a4a;--shadow:0 6px 24px rgba(30,40,90,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1120;--card:#171c30;--ink:#eef1fa;--mut:#9aa3bd;--line:#262d47;--acc:#8b8bff;--acc2:#3dd6c6;--up:#3ddc84;--dn:#ff6b7a;--shadow:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1120;--card:#171c30;--ink:#eef1fa;--mut:#9aa3bd;--line:#262d47;--acc:#8b8bff;--acc2:#3dd6c6;--up:#3ddc84;--dn:#ff6b7a;--shadow:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:var(--bg)}
+h1{margin:0;font-size:20px;letter-spacing:-.3px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;color:var(--mut);font-size:12px}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;background:linear-gradient(135deg,var(--acc),var(--acc2));flex:none;box-shadow:var(--shadow)}
+.chip{font-size:11px;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);white-space:nowrap}
+.chip.ok{color:var(--acc2);border-color:var(--acc2)}
+main{max-width:640px;margin:0 auto;padding:0 14px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+h2{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut)}
+.muted,.hint{color:var(--mut);font-size:13px;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:14px;border:0;font-weight:600;font-size:14px;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.6}
+.btn input{display:none}
+input[type=search]{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;margin-bottom:10px}
+.item{display:flex;align-items:center;gap:10px;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer}
+.item:first-of-type{border-top:0}
+.sym{font-weight:700}.grow{flex:1;min-width:0}
+.px{text-align:right}.up{color:var(--up)}.dn{color:var(--dn)}
+.star{background:none;border:0;font-size:22px;min-width:44px;min-height:44px;color:var(--mut);cursor:pointer}
+.star.on{color:#f5b301}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:17px}
+.stat span{font-size:12px;color:var(--mut)}
+.big{font-size:30px;font-weight:700;letter-spacing:-.5px}
+svg{width:100%;height:auto;display:block}
+.ind{padding:10px 0;border-top:1px solid var(--line)}
+.ind:first-of-type{border-top:0}
+.ind b{display:flex;justify-content:space-between}
+.ind p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.warn{background:var(--bg);border-left:4px solid #f5b301;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+#ans{white-space:pre-wrap;margin-top:10px;font-size:14px}
+footer{max-width:640px;margin:0 auto;padding:0 18px 28px;color:var(--mut);font-size:12px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+#toast.show{opacity:1}
+[hidden]{display:none!important}
+.chead{display:flex;align-items:center;gap:8px;margin-bottom:10px}.sm{min-height:40px;padding:0 12px}
+#msgs{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.mb{display:flex;gap:6px;margin-top:6px}.mb button{background:var(--bg);border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:34px;padding:0 10px;font-size:12px;font-family:inherit}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:bn 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:13px;font-family:inherit}
+.dock{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));margin-top:10px}.cbar{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:var(--shadow);margin-top:10px}
+.cbar input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--ink);font-size:16px;font-family:inherit;outline:0;padding:0 6px}
+.mic{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer;flex:none}.mic.on{background:var(--dn);color:#fff;animation:pl 1.2s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(217,58,74,.2)}}
+#tts{display:flex;gap:8px;align-items:center;margin:8px 0}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;padding:0 8px}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:10px"><div class="logo" aria-hidden="true">KRJ</div><div><h1>KRJ Analysis</h1><p class="sub">Educational · end-of-day data only</p></div></div><span id="chip" class="chip"></span></header>
+<main id="app"></main>
+<footer>Educational research information only, not investment advice. Indicators describe past prices and are not predictions or buy/sell signals. Check your data provider’s licence before using its data.</footer>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n==null?"—":n.toLocaleString("en-IN",{maximumFractionDigits:2});
+let S={data:{},source:"",loaded:"",watch:[],sel:null,q:""},smp=null;
+try{const j=localStorage.getItem("smr");if(j)Object.assign(S,JSON.parse(j))}catch(e){}
+function save(){try{localStorage.setItem("smr",JSON.stringify({data:S.data,source:S.source,loaded:S.loaded,watch:S.watch}))}catch(e){toast("Couldn’t save on this device (storage full or blocked).")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+const now=()=>new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST";
+
+/* ---------- indicators (computed in code, never by the language model) ---------- */
+const sma=(a,n)=>a.length>=n?a.slice(-n).reduce((x,y)=>x+y,0)/n:null;
+function smaS(a,n){return a.map((_,i)=>i+1<n?null:a.slice(i+1-n,i+1).reduce((x,y)=>x+y,0)/n)}
+function emaS(a,n){const k=2/(n+1);let e=a[0];return a.map((v,i)=>i?(e=v*k+e*(1-k)):e)}
+function rsi(a,n=14){if(a.length<=n)return null;let g=0,l=0;for(let i=1;i<=n;i++){const d=a[i]-a[i-1];d>0?g+=d:l-=d}g/=n;l/=n;
+for(let i=n+1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
+function macd(a){if(a.length<35)return null;const e12=emaS(a,12),e26=emaS(a,26),m=e12.map((v,i)=>v-e26[i]),s=emaS(m,9);const i=a.length-1;return{m:m[i],s:s[i],h:m[i]-s[i]}}
+
+/* ---------- CSV import ---------- */
+const AL={sym:["symbol","ticker","tckrsymb","scrip"],d:["date","tradedate","timestamp","day"],o:["open","openprice","opnpric"],h:["high","highprice","hghpric"],l:["low","lowprice","lwpric"],c:["close","closeprice","clspric","closingprice"],v:["volume","ttltradgvol","vol","totaltradedquantity","ttltrdqnty"]};
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function pdate(s){s=s.trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);
+const m=s.match(/^(\d{1,2})[-\/ ]([A-Za-z]{3}|\d{1,2})[-\/ ](\d{4})$/);if(!m)return null;
+const mo=isNaN(m[2])?MON[m[2].toLowerCase()]:+m[2];if(!mo)return null;return `${m[3]}-${String(mo).padStart(2,"0")}-${m[1].padStart(2,"0")}`}
+function parse(t,fs){const L=t.replace(/^\uFEFF/,"").trim().split(/\r?\n/);if(L.length<2)throw Error("File looks empty.");
+const cut=x=>{const o=[];let c="",q=false;for(const ch of x){if(ch==='"')q=!q;else if(ch===","&&!q){o.push(c.trim());c=""}else c+=ch}o.push(c.trim());return o};
+const N=x=>parseFloat(String(x||"").replace(/,/g,""));const H=cut(L[0]).map(h=>h.toLowerCase().replace(/[^a-z0-9]/g,""));
+const ix=k=>H.findIndex(h=>AL[k].includes(h));const I={};for(const k in AL)I[k]=ix(k);
+if((I.sym<0&&!fs)||I.d<0||I.c<0)throw Error("Need date and close columns (and symbol, unless the file name is the stock). Found: "+H.join(", "));
+const out={};let bad=0,ok=0;
+for(let i=1;i<L.length;i++){const r=cut(L[i]);const d=pdate(r[I.d]||"");const c=N(r[I.c]),sym=(I.sym>=0&&r[I.sym]?r[I.sym]:fs||"").toUpperCase();
+if(!d||!(c>0)||!sym){bad++;continue}
+const g=k=>I[k]>=0&&N(r[I[k]])>0?N(r[I[k]]):c;
+(out[sym]??=[]).push({d,o:g("o"),h:g("h"),l:g("l"),c,v:I.v>=0?parseInt(String(r[I.v]).replace(/,/g,""))||null:null});ok++}
+for(const s in out){const m=new Map(out[s].map(x=>[x.d,x]));out[s]=[...m.values()].sort((a,b)=>a.d<b.d?-1:1)}
+if(!ok)throw Error("No valid rows found. Check the date and price columns.");return{out,bad,ok}}
+
+function demo(){let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647,q=x=>+x.toFixed(2);S.data={};
+["DEMOA","DEMOB","DEMOC"].forEach((s,i)=>{let p=100+i*60,dt=new Date(Date.UTC(2025,11,1));const a=[];
+while(a.length<250){const w=dt.getUTCDay();if(w>0&&w<6){const o=p;p=Math.max(5,p*(1+(r()-.48)*.03));a.push({d:dt.toISOString().slice(0,10),o:q(o),h:q(Math.max(o,p)*(1+r()*.01)),l:q(Math.min(o,p)*(1-r()*.01)),c:q(p),v:Math.round(1e5+r()*9e5)})}dt=new Date(dt.getTime()+864e5)}S.data[s]=a});
+S.source="SYNTHETIC demo data (not real prices)";S.loaded=now();S.watch=[];S.sel=null;save();render()}
+
+/* ---------- views ---------- */
+function render(){const n=Object.keys(S.data).length;const chip=$("#chip");
+chip.textContent=n?"End-of-day":"No data loaded";chip.className="chip"+(n?" ok":"");
+if(S.chat)return chatView();
+if(S.sel&&S.data[S.sel])return detail();
+$("#app").innerHTML=`${snap()}${n?shortlist():""}${window.claude&&claude.use?`<section class="card"><h2>AI Market Assistant</h2><p class="muted">Ask in English, Hindi or Hinglish, by typing or by voice. Answers use only the data you’ve imported plus general education.</p><button class="btn" data-a="chat">Open assistant</button></section>`:""}
+<section class="card"><h2>Your data</h2>
+<p class="muted">${n?`${n} stocks · source: ${esc(S.source)}<br>Loaded ${esc(S.loaded)}`:"No data loaded yet. Live prices are not connected, so nothing is shown until you import end-of-day data."}</p>
+<div class="row"><label class="btn">Import CSV<input id="f" type="file" multiple accept=".csv,.txt,text/csv"></label>
+<button class="btn ghost" data-a="demo">Try synthetic demo</button>${n?'<button class="btn ghost" data-a="clear">Clear</button>':""}</div>
+<p class="hint">Pick one or several CSV files (one per stock works). Needs date and close columns; open, high, low and volume are optional. Your data stays on this device.</p></section>
+${n?'<section class="card"><input id="q" type="search" placeholder="Search symbol" autocomplete="off"><div id="list"></div></section>':""}`;
+if(n){$("#q").value=S.q;list()}}
+
+const SNAP={date:"Wed 2 Dec 2026, close",src:"Angel One, Kotak Neo and IANS closing reports",idx:[["Nifty 50","25,670.00","−0.86%"],["Sensex","83,630.69","−1.01%"]],
+g:[["TRENT",3450,"+3.76%"],["ADANIPORTS",1904,"+1.95%"],["MAXHEALTH",1048,"+1.28%"],["HINDALCO",921.4,"+1.22%"],["BAJAJ-AUTO",10293,"+0.58%"]],
+l:["TCS (down over 3%)","InterGlobe Aviation","BSE","HCL Technologies","Tata Motors Passenger Vehicles (−2.59%)"],
+sec:[["Nifty IT","−2.24%"],["Midsmall Financial Services","−1.45%"],["FMCG","−1.45%"],["Pharma","+0.04%"],["Auto","+0.08%"],["Media","+0.13%"]]};
+function snap(){const c=v=>v[0]==="+"?"up":v[0]==="−"?"dn":"";
+return `<section class="card"><h2>Yesterday’s market · ${SNAP.date}</h2><div class="grid">${SNAP.idx.map(([n,v,ch])=>`<div class="stat"><span>${n}</span><b>${v}</b><span class="${c(ch)}">${ch}</span></div>`).join("")}</div>
+<h2 style="margin-top:14px">Top Nifty 50 gainers</h2>${SNAP.g.map(([s,p,ch])=>`<div class="ind"><b><span>${s}</span><span>₹${fmt(p)} <span class="up">${ch}</span></span></b></div>`).join("")}
+<h2 style="margin-top:14px">Biggest decliners</h2><p class="muted">${SNAP.l.join(" · ")}</p>
+<h2 style="margin-top:14px">Sectors</h2><p class="muted">${SNAP.sec.map(([s,ch])=>`${s} <span class="${c(ch)}">${ch}</span>`).join(" · ")}</p>
+<p class="hint">From ${SNAP.src}. Not live: it changes only when this page is updated. Gainers are the top 5 only, not a full stock ranking.</p></section>`}
+function rate(d){if(d.length<35)return null;const T=techs(d),l=T.last,s20=T.S[0][1],s50=T.S[1][1],ok=[],bad=[];let p=0;
+if(s20!=null){if(l>s20){p++;ok.push("above 20-day avg")}else bad.push("below 20-day avg")}
+if(s50!=null){if(l>s50){p++;ok.push("above 50-day avg")}else bad.push("below 50-day avg")}
+if(T.M){if(T.M.h>0){p++;ok.push("positive MACD momentum")}else bad.push("negative MACD momentum")}
+if(T.R!=null){if(T.R>=40&&T.R<=65){p++;ok.push("RSI "+T.R.toFixed(0)+" (balanced)")}else if(T.R>70)bad.push("RSI "+T.R.toFixed(0)+" is high, may be stretched");else if(T.R<35)bad.push("RSI "+T.R.toFixed(0)+" is weak")}
+return{p,ok,bad}}
+function shortlist(){const r=Object.keys(S.data).map(s=>({s,r:rate(S.data[s])})).filter(x=>x.r).sort((a,b)=>b.r.p-a.r.p||a.r.bad.length-b.r.bad.length).slice(0,10),syn=S.source.includes("SYNTHETIC");
+if(!r.length)return `<section class="card"><h2>Top 10 research shortlist</h2><p class="muted">Needs at least 35 daily closes per stock.</p></section>`;
+const lab=p=>p>=3?["Worth researching","up"]:p===2?["Mixed signals",""]:["Caution","dn"];
+return `<section class="card"><h2>Top 10 research shortlist</h2>${syn?'<div class="warn">SYNTHETIC demo data, not real stocks.</div>':""}<p class="hint" style="margin-top:0">Ranked by a simple price-trend score from your imported data. These are ideas to research, not buy recommendations.</p>${r.map((x,i)=>{const [l,c]=lab(x.r.p);return `<div class="item" data-a="open" data-s="${esc(x.s)}"><b>${i+1}</b><div class="grow"><div class="sym">${esc(x.s)} <span class="${c}">· ${l}</span></div><div class="muted" style="margin:0">${(x.r.ok.concat(x.r.bad).join(", ")||"No clear signals")}.</div></div></div>`}).join("")}<p class="hint">Fundamentals, valuation and news aren’t included. Past price trends don’t predict future returns.</p></section>`}
+function row(s){const d=S.data[s],l=d[d.length-1],p=d[d.length-2],ch=p?(l.c/p.c-1)*100:null;
+return `<div class="item" data-a="open" data-s="${esc(s)}"><div class="grow"><div class="sym">${esc(s)}</div><div class="muted" style="margin:0">${esc(l.d)}</div></div>
+<div class="px"><div>₹${fmt(l.c)}</div>${ch==null?"":`<div class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(2)}%</div>`}</div>
+<button class="star${S.watch.includes(s)?" on":""}" data-a="star" data-s="${esc(s)}" aria-label="Toggle watchlist">★</button></div>`}
+function list(){const q=S.q.trim().toUpperCase(),all=Object.keys(S.data).sort().filter(s=>s.includes(q));
+const w=all.filter(s=>S.watch.includes(s)),o=all.filter(s=>!S.watch.includes(s));
+$("#list").innerHTML=(w.length?`<h2>Watchlist</h2>${w.map(row).join("")}`:"")+`<h2 style="margin-top:12px">${w.length?"All stocks":"Stocks"}</h2>`+(o.map(row).join("")||'<p class="muted">No matches.</p>')}
+
+function chart(d){const N=d.slice(-120),c=d.map(x=>x.c),s20=smaS(c,20).slice(-120),s50=smaS(c,50).slice(-120);
+const vals=N.map(x=>x.c).concat(s20.filter(v=>v!=null),s50.filter(v=>v!=null)),mn=Math.min(...vals),mx=Math.max(...vals),W=340,H=150,P=6;
+const X=i=>P+i*(W-2*P)/Math.max(N.length-1,1),Y=v=>H-P-(v-mn)/(mx-mn||1)*(H-2*P);
+const path=a=>a.map((v,i)=>v==null?"":`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(" ");
+return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Closing price with 20 and 50 day averages"><polyline fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" points="${path(N.map(x=>x.c))}"/><polyline fill="none" stroke="var(--acc2)" stroke-width="1.3" stroke-dasharray="4 3" points="${path(s20)}"/><polyline fill="none" stroke="var(--mut)" stroke-width="1.3" points="${path(s50)}"/></svg>
+<p class="hint">Last ${N.length} closes · <span style="color:var(--acc)">price</span> · <span style="color:var(--acc2)">20-day avg (dashed)</span> · <span>50-day avg</span></p>`}
+
+function techs(d){const c=d.map(x=>x.c),last=c[c.length-1],R=rsi(c),M=macd(c);return{last,R,M,S:[20,50,100,200].map(n=>[n,sma(c,n)])}}
+function detail(){const s=S.sel,d=S.data[s],T=techs(d),l=d[d.length-1],p=d[d.length-2],ch=p?(l.c/p.c-1)*100:null,syn=S.source.includes("SYNTHETIC");
+const rs=T.R==null?"Needs at least 15 closes.":T.R>70?"Above 70 is often read as strong recent gains (‘overbought’). Not a signal on its own.":T.R<30?"Below 30 is often read as weak recent prices (‘oversold’). Not a signal on its own.":"Between 30 and 70, a neutral range.";
+const mc=T.M==null?"Needs at least 35 closes.":T.M.h>=0?"MACD is above its signal line: recent momentum is positive.":"MACD is below its signal line: recent momentum is negative.";
+$("#app").innerHTML=`<button class="btn ghost" data-a="back" style="margin-bottom:12px">← Back</button>
+${syn?'<div class="warn">This is SYNTHETIC demo data, not real market prices.</div>':""}
+<section class="card"><h2>${esc(s)}</h2><div class="big">₹${fmt(l.c)}</div>
+<div class="${ch>=0?"up":"dn"}">${ch==null?"":(ch>=0?"▲ ":"▼ ")+Math.abs(ch).toFixed(2)+"% vs previous close"}</div>
+<p class="hint">Data status: end-of-day · as of ${esc(l.d)} (Asia/Kolkata) · source: ${esc(S.source)} · ${d.length} bars</p>${chart(d)}</section>
+<section class="card"><h2>Indicators</h2>
+<div class="ind"><b><span>RSI (14)</span><span>${T.R==null?"—":T.R.toFixed(1)}</span></b><p>${rs}</p></div>
+<div class="ind"><b><span>MACD histogram</span><span>${T.M?T.M.h.toFixed(2):"—"}</span></b><p>${mc}</p></div>
+${T.S.map(([n,v])=>`<div class="ind"><b><span>${n}-day average</span><span>${v==null?"—":"₹"+fmt(v)}</span></b><p>${v==null?`Needs ${n} closes (have ${d.length}).`:T.last>=v?"Latest close is above this average.":"Latest close is below this average."}</p></div>`).join("")}</section>
+<section class="card"><h2>Plain-English summary</h2>
+${smp?`<p class="muted">Claude explains the numbers above in plain language. It uses only these figures.</p><button id="askb" class="btn" data-a="ask">Explain this</button><div id="ans"></div>`:'<p class="muted">The AI explanation isn’t available in this view.</p>'}</section>
+<div class="row">${smp?`<button class="btn" data-a="chat">Ask the assistant about this stock</button>`:""}<button class="btn ghost" data-a="star" data-s="${esc(s)}">${S.watch.includes(s)?"★ In watchlist":"☆ Add to watchlist"}</button></div>`}
+
+async function ask(){const s=S.sel,d=S.data[s],T=techs(d),el=$("#ans"),b=$("#askb");b.disabled=true;el.textContent="Thinking…";
+const facts=JSON.stringify({symbol:s,as_of:d[d.length-1].d,bars:d.length,last_close:T.last,rsi14:T.R,macd:T.M,sma:Object.fromEntries(T.S),synthetic_data:S.source.includes("SYNTHETIC")});
+const prompt=`You explain technical indicators for an Indian equities research tool. In under 120 words and plain English, describe what these figures say about the price history. Use ONLY the numbers given and mention any missing ones. No buy/sell advice, no price targets, no predictions. If synthetic_data is true, say so. End with one line saying this is educational only.\n\nData: ${facts}`;
+try{const r=await smp(prompt,{cache:false,onText:({text})=>{el.textContent=text}});el.textContent=r.text}
+catch(e){el.textContent=e&&e.code==="not_granted"?"Permission was declined.":"Couldn’t get an explanation right now. Try again later."}b.disabled=false}
+
+/* ---------- AI Market Assistant (text + voice) ---------- */
+S.chat=false;S.msgs=[];S.set={tts:false,lang:"auto"};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS=window.speechSynthesis;
+let rec=null,listening=false,speaking=false,busy=false,cur=null,dict=null,offs=[];
+const INSTR=`You are the AI Market Assistant inside a personal, educational Indian-equities research tool. It is not SEBI-registered and gives no investment advice.
+Rules: use ONLY the DATA below plus general financial education. You have NO live prices, news, announcements, gold or silver data and cannot browse; the only NIFTY/SENSEX and gainer/loser figures you have are in DATA.snapshot, a day-before close that is not live. If asked for anything else like that, say plainly that you don’t have it here and suggest checking NSE/BSE or the exchange’s announcements; never guess or invent numbers, news or sources.
+When you use DATA, state "as of <date>, source: <source>". Fundamentals and valuation are not loaded, only price history, so say so when relevant.
+Be balanced: positives, negatives, risks, and possible upside/downside scenarios framed as possibilities, never predictions, targets or guarantees. No buy, sell or hold orders; "worth researching" means what to examine next.
+Reply in the user’s language: English, Hindi (Devanagari), or Hinglish (Hindi written in Roman letters). If the user writes or speaks Hinglish or mixes Hindi and English, reply in natural Hinglish in Roman letters. Keep it under 180 words unless asked for more. If the data is synthetic, say so.`;
+const CHIPS=["Explain RSI and MACD simply","Compare my loaded stocks","What should I research about a company?","Fundamental vs technical analysis?","P/E ratio kya hota hai?","RSI क्या होता है?"];
+function ctx(){const ks=Object.keys(S.data);if(!ks.length)return "No stock price data is loaded. Day-before snapshot (not live): "+JSON.stringify(SNAP);
+const rows=ks.slice(0,25).map(s=>{const d=S.data[s],T=techs(d),l=d[d.length-1];return{symbol:s,as_of:l.d,close:l.c,bars:d.length,rsi14:T.R==null?null:+T.R.toFixed(1),sma:Object.fromEntries(T.S.map(([n,v])=>[n,v==null?null:+v.toFixed(2)])),macd_hist:T.M?+T.M.h.toFixed(2):null}});
+return JSON.stringify({snapshot:SNAP,source:S.source,loaded:S.loaded,synthetic:S.source.includes("SYNTHETIC"),watchlist:S.watch,viewing:S.sel,stocks:rows,note:ks.length>25?"first 25 of "+ks.length+" shown":""})}
+function chatView(){$("#app").innerHTML=`<div class="chead"><button class="btn ghost sm" data-a="back" aria-label="Back">←</button><b class="grow">AI Market Assistant</b><button class="btn ghost sm" data-a="cset" aria-label="Voice settings">⚙</button><button class="btn ghost sm" data-a="cnew">New chat</button></div>
+<section id="cset" class="card set" hidden><h2>Voice &amp; privacy</h2>
+<label>Read replies aloud<input id="ttsT" type="checkbox"${S.set.tts?" checked":""}></label>
+<label>Voice language<select id="lang"><option value="auto">Auto (Hinglish / mixed)</option><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी (Hindi)</option></select></label>
+<p class="hint">Voice input is off until you tap the mic. This app never records or saves audio. Where available, Claude’s dictation turns your voice into text using Anthropic’s speech-to-text; otherwise your browser’s speech service is used (on Android Chrome usually Google’s). Hindi read-aloud depends on voices installed on your phone. Your typed questions and a summary of your imported data are sent to Claude to write answers. Chats are not saved and disappear when you close this page.</p></section>
+<div id="msgs"></div><div id="chips"></div>
+<div id="tts" hidden><span class="muted" style="margin:0">Reading aloud</span><button class="btn ghost sm" data-a="tpause">⏸ Pause</button><button class="btn ghost sm" data-a="tres">▶ Resume</button><button class="btn ghost sm" data-a="tstop">⏹ Stop</button></div>
+<div class="dock"><p id="vstat" class="warn" role="status" hidden></p><div class="cbar"><button id="mic" class="mic" data-a="mic" aria-label="Speak your question">🎤</button><input id="cin" type="text" enterkeyhint="send" autocomplete="off" placeholder="Type or tap the mic…"><button class="btn" data-a="send">Send</button></div></div>
+<p class="hint">Educational only, not investment advice. No live prices or news here.${smp?"":" AI replies aren’t available in this view."}</p>`;
+$("#lang").value=S.set.lang;$("#chips").innerHTML=CHIPS.map(q=>`<button data-a="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("");msgs();ui()}
+function msgs(){const m=$("#msgs");if(!m)return;m.textContent="";
+S.msgs.forEach((x,i)=>{const d=document.createElement("div");d.className="m "+x.r;const t=document.createElement("div");
+if(x.p)t.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';else t.textContent=x.t;d.append(t);
+if(x.r==="a"&&!x.p&&x.t){const b=document.createElement("div");b.className="mb";[["📋 Copy","copy"],["🔊 Listen","listen"]].forEach(([l,a])=>{const k=document.createElement("button");k.textContent=l;k.dataset.a=a;k.dataset.i=i;b.append(k)});d.append(b)}
+m.append(d)});$("#chips").hidden=S.msgs.length>0;if(S.msgs.length)scrollTo(0,document.body.scrollHeight)}
+function vs(t){const v=$("#vstat");if(v){v.textContent=t;v.hidden=!t}}
+function ui(){const mic=$("#mic");if(mic){mic.textContent=listening?"⏹":"🎤";mic.classList.toggle("on",listening)}const t=$("#tts");if(t)t.hidden=!speaking}
+async function send(txt){const i=$("#cin"),q=(txt??i.value).trim();if(!q||busy)return;
+if(!smp){toast("AI replies aren’t available in this view.");return}
+stopSpeak();stopListen();vs("");i.value="";const a={r:"a",t:"",p:true};
+const hist=S.msgs.slice(-10).map(x=>({role:x.r==="u"?"user":"assistant",content:x.t})).filter(x=>x.content);while(hist[0]&&hist[0].role!=="user")hist.shift();
+S.msgs.push({r:"u",t:q},a);busy=true;msgs();
+try{const r=await smp([...hist,{role:"user",content:INSTR+"\n\nDATA:\n"+ctx()+"\n\nQUESTION: "+q}],{cache:false,onText:({text})=>{a.t=text;a.p=false;msgs()}});
+a.t=r.text;a.p=false;if(S.set.tts)speak(a.t)}
+catch(e){a.p=false;a.t=e&&e.code==="not_granted"?"Permission to use the AI was declined.":e&&e.code==="rate_limited"?"Too many requests. Please wait a moment and try again.":"Couldn’t get a reply right now. Please try again."}
+busy=false;if(S.chat)msgs()}
+const srLang=()=>S.set.lang==="auto"?"hi-IN":S.set.lang,ttsLang=()=>S.set.lang==="hi-IN"?"hi-IN":"en-IN";
+const DM={not_granted:"Microphone permission was denied. Allow it in this page’s Permissions menu and in your browser’s site settings, then tap the mic again.",dismissed:"Voice permission wasn’t answered. Tap the mic to try again.",unavailable:"Voice isn’t available for this language. Set Voice language to Auto in the ⚙ menu and try again.",rate_limited:"Voice is busy. Wait a few seconds and try again.",upstream_error:"The microphone or speech service failed. Try again, or keep typing."};
+function dictStart(){const i=$("#cin"),base=i.value.trimEnd(),put=t=>{i.value=((base?base+" ":"")+t).replace(/ {2,}/g," ").trimStart()};let fin="";
+offs.forEach(f=>f());
+offs=[dict.onPartial(({text})=>put(fin+text)),dict.onFinal(({text})=>{fin+=text;put(fin)}),
+dict.onState(({state,reason})=>{listening=state!=="idle";ui();if(state==="idle"&&(!reason||reason==="stopped"||reason==="viewer_stopped"))vs("Review the text, edit if needed, then press Send.")})];
+vs("Starting microphone… allow the permission if asked.");dict.start(S.set.lang==="auto"?{}:{language:S.set.lang.slice(0,2)}).then(()=>vs("Listening… tap ⏹ to stop.")).catch(e=>{listening=false;ui();if(e&&e.code!=="stopped")vs(DM[e&&e.code]||DM.upstream_error)})}
+function listen(){if(listening){stopListen();vs("");return}
+stopSpeak();if(dict){dictStart();return}
+if(!SR){vs("Voice input isn’t available in this view. Open this page in Chrome on your phone, or use the mic key on your keyboard to dictate. Text chat works as normal.");return}
+vs("Starting microphone… allow the permission if asked.");rec=new SR();rec.lang=srLang();rec.interimResults=true;rec.continuous=false;const i=$("#cin"),base=i.value?i.value+" ":"";
+rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;i.value=base+t};
+rec.onerror=e=>(listening=false,ui(),vs(e.error==="not-allowed"||e.error==="service-not-allowed"?"This viewer doesn’t allow the page to use your microphone, and changing browser settings won’t fix it. Tap the text box and use the 🎤 on your keyboard instead (it understands Hinglish).":e.error==="no-speech"?"Didn’t hear anything. Tap the mic and try again.":"Voice input stopped ("+e.error+"). You can keep typing."));
+rec.onend=()=>{listening=false;ui();const v=$("#vstat");if(v&&v.textContent.startsWith("Listening"))vs("Review the text, edit if needed, then press Send.")};
+try{rec.start();listening=true;vs("Listening… tap ⏹ to stop.")}catch(e){vs("Couldn’t start the microphone.")}ui()}
+function stopListen(){if(dict&&listening){dict.stop().catch(()=>{})}else if(rec&&listening){try{rec.abort()}catch(e){}}listening=false;ui()}
+function speak(t){if(!TTS){toast("Reading aloud isn’t supported in this browser.");return}
+stopSpeak();const u=new SpeechSynthesisUtterance(t.replace(/[*_#`]/g,""));u.lang=ttsLang();cur=u;u.onend=u.onerror=()=>{if(cur===u){speaking=false;ui()}};speaking=true;TTS.speak(u);ui()}
+function stopSpeak(){cur=null;if(TTS)TTS.cancel();speaking=false;ui()}
+document.addEventListener("keydown",e=>{if(e.target.id==="cin"&&e.key==="Enter"){e.preventDefault();send()}});
+document.addEventListener("change",e=>{if(e.target.id==="ttsT"){S.set.tts=e.target.checked;if(!S.set.tts)stopSpeak()}else if(e.target.id==="lang")S.set.lang=e.target.value});
+function chatAct(a,t){if(a==="chat"){S.chat=true;render();return true}
+if(a==="cset"){$("#cset").hidden=!$("#cset").hidden;return true}
+if(a==="cnew"){stopSpeak();stopListen();S.msgs=[];vs("");msgs();return true}
+if(a==="mic"){try{listen()}catch(e){vs("Voice error: "+(e&&e.message||e))}return true}
+if(a==="send"){send();return true}
+if(a==="chip"){send(t.dataset.q);return true}
+if(a==="listen"){speak(S.msgs[+t.dataset.i].t);return true}
+if(a==="copy"){const x=S.msgs[+t.dataset.i].t;(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>toast("Copied")).catch(()=>toast("Couldn’t copy on this browser."));return true}
+if(a==="tpause"){TTS&&TTS.pause();return true}
+if(a==="tres"){TTS&&TTS.resume();return true}
+if(a==="tstop"){stopSpeak();return true}
+return false}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,s=t.dataset.s;if(chatAct(a,t))return;
+if(a==="star"){e.stopPropagation();S.watch=S.watch.includes(s)?S.watch.filter(x=>x!==s):[...S.watch,s];save();S.sel?detail():list()}
+else if(a==="open"){S.sel=s;render();scrollTo(0,0)}
+else if(a==="back"){stopSpeak();stopListen();if(S.chat)S.chat=false;else S.sel=null;render()}
+else if(a==="demo")demo();
+else if(a==="clear"){if(confirm("Remove all imported data from this device?")){S.data={};S.watch=[];S.sel=null;S.source="";save();render()}}
+else if(a==="ask")ask()});
+document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;list()}});
+document.addEventListener("change",async e=>{if(e.target.id!=="f"||!e.target.files.length)return;const fl=[...e.target.files];
+try{const all={};let bad=0,ok=0;for(const f of fl){const sym=f.name.replace(/\.[^.]+$/,"").replace(/[^A-Za-z0-9&-]+/g," ").trim().split(" ")[0];const p=parse(await f.text(),sym);bad+=p.bad;ok+=p.ok;for(const s in p.out){const m=new Map((all[s]||[]).concat(p.out[s]).map(x=>[x.d,x]));all[s]=[...m.values()].sort((a,b)=>a.d<b.d?-1:1)}}
+S.data=all;S.source=(fl.length>1?fl.length+" files":fl[0].name)+" (user-imported)";S.loaded=now();S.watch=[];S.sel=null;save();render();
+toast(`Loaded ${ok} rows for ${Object.keys(all).length} stocks${bad?`, skipped ${bad}`:""}.`)}catch(err){toast(err.message||"Couldn’t read that file.")}e.target.value=""});
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+if(window.claude&&claude.use)claude.use("sample").then(s=>{smp=s;if(S.sel||S.chat)render()}).catch(()=>{});
+if(window.claude&&claude.use)claude.use("dictation").then(d=>{dict=d;if(S.chat&&!d&&!SR)vs("Voice input isn’t available in this view. Open the page in Chrome, or use the mic key on your keyboard. Text chat works as normal.")}).catch(()=>{});
+</script>
+</body>
+</html>
